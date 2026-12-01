@@ -154,15 +154,15 @@ runs/         # full local experiments, ignored
 tests/
 ```
 
-Pydantic validates configuration and run data. Ruff handles formatting and import
-order; Pyright checks types in standard mode. GitHub Actions runs the same checks
-on pushes and pull requests, without modifying repository files.
+Pydantic validates configuration and run data. Ruff handles linting, formatting and
+import order; ty checks types. GitHub Actions runs the same checks on pushes to `main`
+and on pull requests, without modifying repository files.
 
 ```sh
 uv run --locked ruff check .
 uv run --locked ruff format --check .
-uv run --locked pyright
-uv run --locked python -m unittest discover -s tests -v
+uv run --locked ty check
+uv run --locked pytest
 ```
 
 ## License

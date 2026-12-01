@@ -49,7 +49,7 @@ class GenerateTransitions:
             terminated: list[bool] = []
             truncated: list[bool] = []
             continuation: list[npt.ArrayLike] = []
-            for env, action in zip(self.envs, actions):
+            for env, action in zip(self.envs, actions, strict=True):
                 state, reward, terminal, timeout, _ = env.step(int(action))
                 next_states.append(np.array(state, copy=True))
                 rewards.append(reward)
